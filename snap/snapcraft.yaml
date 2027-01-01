@@ -25,6 +25,14 @@ platforms:
   amd64:
   arm64:
 
+plugs:
+  # Installs the CUPS snap, which provides the slot for the cups plug
+  install-cups-runtime-dependency:
+    interface: content
+    content: foo
+    target: $SNAP_DATA/foo
+    default-provider: cups
+
 apps:
   pdfcraft:
     command: bin/pdfcraft
@@ -32,7 +40,7 @@ apps:
     common-id: ai.storyteller.pdfcraft
     plugs:
       - audio-playback
-      - cups-control
+      - cups
       - home
       - network
       - network-bind
@@ -42,6 +50,7 @@ apps:
     command: bin/pdfcraft-cli
     extensions: [gnome]
     plugs:
+      - cups
       - home
       - network
       - network-bind
@@ -54,6 +63,7 @@ parts:
       - ca-certificates
       - curl
     stage-packages:
+      - cups-client
       - libvulkan1
       - libxkbcommon-x11-0
     override-pull: |
